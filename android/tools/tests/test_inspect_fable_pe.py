@@ -27,9 +27,9 @@ class PEInspectorTests(unittest.TestCase):
 
     def test_checked_integer_reads(self):
         with self.assertRaises(pe.PEError):
-            pe.u16(b"\\x00", 0)
+            pe.u16(b"\x00", 0)
         with self.assertRaises(pe.PEError):
-            pe.u32(b"\\x00\\x00", 0)
+            pe.u32(b"\x00\x00", 0)
 
 
 if __name__ == "__main__":
