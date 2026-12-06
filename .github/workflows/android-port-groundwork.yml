@@ -1,0 +1,25 @@
+name: Android port groundwork
+
+on:
+  push:
+    branches: [main, android-arm64-prototype]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pe-inspector-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run PE inspector regression tests
+        run: python -m unittest discover -s android/tools/tests -v
+      - name: Check inspector syntax
+        run: python -m py_compile android/tools/inspect_fable_pe.py
