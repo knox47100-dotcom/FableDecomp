@@ -1,10 +1,12 @@
 import importlib.util
+import sys
 import unittest
 from pathlib import Path
 
 MODULE = Path(__file__).resolve().parents[1] / "x86_lifter.py"
 SPEC = importlib.util.spec_from_file_location("x86_lifter", MODULE)
 x86 = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = x86
 SPEC.loader.exec_module(x86)
 
 
